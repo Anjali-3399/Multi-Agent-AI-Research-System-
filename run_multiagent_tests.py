@@ -29,10 +29,12 @@ for index, topic in enumerate(topics[:TEST_LIMIT], start=1):
         results.append({
             "Topic": topic,
             "Execution_Time_Seconds": elapsed,
-            "Report": state.get("report", ""),
+            "Report": state.get("final_report", state.get("report", "")),
             "Verification": state.get("verification", ""),
-            "Critic_Feedback": state.get("feedback", ""),
-            "Status": "Success"
+            "Critic_Feedback": state.get("critic_feedback", state.get("feedback", "")),
+            "Status": state.get("status", "Unknown"),
+            "Question_Coverage": state.get("question_coverage", 0.0),
+            "Retrieval_Pages": state.get("retrieval_pages", 0)
         })
 
         print(f"Completed in {elapsed} seconds")
@@ -47,7 +49,9 @@ for index, topic in enumerate(topics[:TEST_LIMIT], start=1):
             "Report": "",
             "Verification": "",
             "Critic_Feedback": "",
-            "Status": f"Failed: {str(e)}"
+            "Status": f"Failed: {str(e)}",
+            "Question_Coverage": 0.0,
+            "Retrieval_Pages": 0
         })
 
         print(f"Failed: {e}")
@@ -63,7 +67,9 @@ with open("multiagent_results.csv", "w", newline="", encoding="utf-8-sig") as fi
             "Report",
             "Verification",
             "Critic_Feedback",
-            "Status"
+            "Status",
+            "Question_Coverage",
+            "Retrieval_Pages"
         ]
     )
 

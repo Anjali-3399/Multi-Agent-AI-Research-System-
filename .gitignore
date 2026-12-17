@@ -2,3 +2,22 @@
 .env
 __pycache__/
 *.pyc
+
+# Environment and secrets
+.env
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Backup files
+*.backup
+*.bak
+
+# Generated logs
+multiagent_log_*.txt
+
+# Cloudflare executable
+cloudflared-windows-amd64.exe

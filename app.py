@@ -51,7 +51,7 @@ if submitted:
             st.success("Research pipeline completed!")
 
             st.subheader("📄 Research Report")
-            report = result.get("report", "")
+            report = result.get("final_report", result.get("report", ""))
 
             if report:
                 st.markdown(report)
@@ -76,8 +76,17 @@ if submitted:
 
             with st.expander("🧐 Critic Feedback"):
                 st.markdown(
-                    str(result.get("feedback", "No feedback"))
+                    str(result.get("critic_feedback", result.get("feedback", "No feedback")))
                 )
+
+            with st.expander("🧭 AEGRA Evidence Ledger"):
+                st.write("Research questions:")
+                for question, details in result.get("evidence_ledger", {}).items():
+                    st.write({"question": question, **details})
+                st.metric("Average question coverage (lexical proxy)", result.get("question_coverage", 0.0))
+                st.metric("Pages retrieved", result.get("retrieval_pages", 0))
+                st.write("Targeted retrieval decisions:")
+                st.json(result.get("retrieval_log", []))
 
             with st.expander("🔗 Verification Reminder"):
                 st.write(
